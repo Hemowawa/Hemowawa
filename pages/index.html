@@ -30,7 +30,6 @@
           <li><a href="#problema">El problema</a></li>
           <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#demo">Probar la app</a></li>
-          <li><a href="#trazabilidad">Las 30 HU</a></li>
           <li><a class="btn btn-primary btn-sm" href="#unete">Crear cuenta</a></li>
         </ul>
       </nav>
@@ -169,7 +168,7 @@
 
           <div id="sp-hoy" role="tabpanel" aria-labelledby="st-hoy" class="grid-2">
             <article class="card">
-              <header class="card-head"><h3>Dosis de hoy</h3><span class="hu">HU-011 · HU-012 · HU-015</span></header>
+              <header class="card-head"><h3>Dosis de hoy</h3></header>
               <p class="child-line"><strong id="hoyNino">Mateo</strong> · <span id="hoyEdad">14 meses</span></p>
               <p class="today-state" id="hoyEstado" role="status" aria-live="polite">Pendiente</p>
               <div class="btn-row">
@@ -191,7 +190,7 @@
             </article>
 
             <article class="card">
-              <header class="card-head"><h3>Recordatorio diario</h3><span class="hu">HU-008 · HU-009 · HU-010</span></header>
+              <header class="card-head"><h3>Recordatorio diario</h3></header>
               <label for="horaRec">Hora del recordatorio</label>
               <input type="time" id="horaRec" value="08:00">
               <p class="meta" id="recEstado" role="status" aria-live="polite">Recordatorio diario a las 08:00.</p>
@@ -216,12 +215,12 @@
             </article>
 
             <article class="card">
-              <header class="card-head"><h3>Actividad de hoy</h3><span class="hu">HU-036</span></header>
+              <header class="card-head"><h3>Actividad de hoy</h3></header>
               <ul class="log" id="actividad"><li class="empty">Aún no hay actividad hoy.</li></ul>
             </article>
 
             <article class="card">
-              <header class="card-head"><h3>Mi avance</h3><span class="hu">HU-014</span></header>
+              <header class="card-head"><h3>Mi avance</h3></header>
               <p class="kpi"><span id="kpiPct">0 %</span><small id="kpiTxt">de cumplimiento</small></p>
               <p class="meta" id="kpiDet" role="status" aria-live="polite"></p>
               <ol class="week" id="semana" aria-label="Cumplimiento de la semana"></ol>
@@ -229,7 +228,7 @@
             </article>
 
             <article class="card card-wide">
-              <header class="card-head"><h3>Historial y calendario</h3><span class="hu">HU-013 · HU-016</span></header>
+              <header class="card-head"><h3>Historial y calendario</h3></header>
               <div class="cal-bar">
                 <button type="button" class="btn btn-outline btn-sm" id="btnMesPrev" aria-label="Mes anterior">‹</button>
                 <h4 id="calTitulo" aria-live="polite"></h4>
@@ -252,7 +251,7 @@
 
           <div id="sp-trat" role="tabpanel" aria-labelledby="st-trat" class="grid-2" hidden>
             <article class="card">
-              <header class="card-head"><h3>Perfil del niño</h3><span class="hu">HU-002</span></header>
+              <header class="card-head"><h3>Perfil del niño</h3></header>
               <form id="formNino" novalidate>
                 <label for="ninoNombre">Nombre</label>
                 <input type="text" id="ninoNombre" maxlength="40" autocomplete="off" placeholder="Ej. Lucía">
@@ -269,7 +268,7 @@
             </article>
 
             <article class="card">
-              <header class="card-head"><h3>Indicación de hierro</h3><span class="hu">HU-004 · HU-005</span></header>
+              <header class="card-head"><h3>Indicación de hierro</h3></header>
               <div class="indic" aria-live="polite">
                 <p><span>Suplemento</span><strong id="indSup"></strong></p>
                 <p><span>Dosis</span><strong id="indDosis"></strong></p>
@@ -302,7 +301,7 @@
 
           <div id="sp-rec" role="tabpanel" aria-labelledby="st-rec" hidden>
             <article class="card card-wide">
-              <header class="card-head"><h3>Recetas con alimentos ricos en hierro</h3><span class="hu">HU-024 · HU-025 · HU-026</span></header>
+              <header class="card-head"><h3>Recetas con alimentos ricos en hierro</h3></header>
               <div class="filters">
                 <div><label for="fEdad">Edad del niño</label>
                   <select id="fEdad"><option value="todas">Todas</option><option value="6-8">6 a 8 meses</option><option value="9-11">9 a 11 meses</option><option value="12-35">12 a 35 meses</option></select></div>
@@ -318,7 +317,7 @@
 
           <div id="sp-ayuda" role="tabpanel" aria-labelledby="st-ayuda" class="grid-2" hidden>
             <article class="card">
-              <header class="card-head"><h3>Reportar una molestia</h3><span class="hu">HU-018 · HU-019 · HU-020</span></header>
+              <header class="card-head"><h3>Reportar una molestia</h3></header>
               <form id="formMolestia" novalidate>
                 <fieldset>
                   <legend>¿Qué observaste?</legend>
@@ -336,7 +335,7 @@
             </article>
 
             <article class="card">
-              <header class="card-head"><h3>Cómo mezclar el suplemento</h3><span class="hu">HU-021</span></header>
+              <header class="card-head"><h3>Cómo mezclar el suplemento</h3></header>
               <p class="meta" id="tecEdad"></p>
               <div id="tecnicas"></div>
               <p class="meta">Orientación referencial del prototipo, pendiente de validar con personal de salud. No reemplaza la indicación del personal de salud.</p>
@@ -345,7 +344,7 @@
 
           <div id="sp-cuid" role="tabpanel" aria-labelledby="st-cuid" class="grid-2" hidden>
             <article class="card">
-              <header class="card-head"><h3>Invitar a un cuidador</h3><span class="hu">HU-031</span></header>
+              <header class="card-head"><h3>Invitar a un cuidador</h3></header>
               <p>Genera un código para que un familiar pueda ver las indicaciones y registrar la dosis.</p>
               <button type="button" class="btn btn-primary" id="btnInvitar">Generar código</button>
               <p class="code" id="codInvit" hidden></p>
@@ -356,7 +355,7 @@
               </div>
             </article>
             <article class="card">
-              <header class="card-head"><h3>Compartir con el centro de salud</h3><span class="hu">HU-041</span></header>
+              <header class="card-head"><h3>Compartir con el centro de salud</h3></header>
               <p>El personal de salud solo verá a tu hijo si le das este código.</p>
               <button type="button" class="btn btn-primary" id="btnCodSalud">Generar código</button>
               <p class="code" id="codSalud" hidden></p>
@@ -372,7 +371,7 @@
           </div>
           <div class="grid-2">
             <article class="card">
-              <header class="card-head"><h3>Hoy · <span id="cNino">Mateo</span></h3><span class="hu">HU-033 · HU-035</span></header>
+              <header class="card-head"><h3>Hoy · <span id="cNino">Mateo</span></h3></header>
               <div class="indic">
                 <p><span>Suplemento</span><strong id="cSup"></strong></p>
                 <p><span>Dosis</span><strong id="cDosis"></strong></p>
@@ -385,7 +384,7 @@
             </article>
 
             <article class="card">
-              <header class="card-head"><h3>Registrar dosis</h3><span class="hu">HU-034</span></header>
+              <header class="card-head"><h3>Registrar dosis</h3></header>
               <form id="formCuid" novalidate>
                 <label for="cNombreCuid">Tu nombre</label>
                 <input type="text" id="cNombreCuid" value="Abuela" maxlength="40" autocomplete="off">
@@ -402,7 +401,7 @@
             </article>
 
             <article class="card">
-              <header class="card-head"><h3>Reportar incidencia</h3><span class="hu">HU-037</span></header>
+              <header class="card-head"><h3>Reportar incidencia</h3></header>
               <form id="formInc" novalidate>
                 <fieldset>
                   <legend>¿Qué pasó?</legend>
@@ -418,7 +417,7 @@
             </article>
 
             <article class="card">
-              <header class="card-head"><h3>Lo que reciben los padres</h3><span class="hu">HU-036</span></header>
+              <header class="card-head"><h3>Lo que reciben los padres</h3></header>
               <p class="meta">Cada registro avisa a los padres de forma automática y queda en su actividad.</p>
               <ul class="log" id="avisosPadres"><li class="empty">Aún no hay avisos.</li></ul>
             </article>
@@ -432,7 +431,7 @@
           </div>
           <div class="grid-2">
             <article class="card">
-              <header class="card-head"><h3>Vincular paciente</h3><span class="hu">HU-041</span></header>
+              <header class="card-head"><h3>Vincular paciente</h3></header>
               <form id="formVinc" novalidate>
                 <label for="vincCod">Código que comparte la familia</label>
                 <input type="text" id="vincCod" autocomplete="off" placeholder="HEMO-0000">
@@ -446,13 +445,13 @@
               </div>
             </article>
             <article class="card">
-              <header class="card-head"><h3>Alertas de posible abandono</h3><span class="hu">HU-044</span></header>
+              <header class="card-head"><h3>Alertas de posible abandono</h3></header>
               <label for="umbral">Alertar desde (días sin registro)</label>
               <input type="number" id="umbral" min="1" max="14" value="3">
               <div role="status" aria-live="polite"><ul class="log" id="alertas"></ul></div>
             </article>
             <article class="card card-wide">
-              <header class="card-head"><h3>Panel de adherencia</h3><span class="hu">HU-042 · HU-043</span></header>
+              <header class="card-head"><h3>Panel de adherencia</h3></header>
               <div class="filters">
                 <div><label for="busca">Buscar paciente</label><input type="search" id="busca" placeholder="Nombre"></div>
                 <div><label for="estado">Estado</label>
@@ -476,24 +475,6 @@
       </div>
     </section>
 
-    <section id="trazabilidad" class="section">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">Trazabilidad</p>
-          <h2>Las 30 historias de usuario que ya funcionan en esta página</h2>
-          <p>Cada historia de usuario (HU) está en la demo. Pulsa una para ir a donde se usa.</p>
-        </header>
-        <div class="table-wrap">
-          <table class="trace">
-            <caption class="sr-only">Historias de usuario implementadas, rol y dónde se usan</caption>
-            <thead><tr><th scope="col">HU</th><th scope="col">Historia</th><th scope="col">Rol</th><th scope="col">UNS</th><th scope="col">N°</th><th scope="col">Dónde</th></tr></thead>
-            <tbody id="trazaBody"></tbody>
-          </table>
-        </div>
-        <p class="meta" id="trazaCount"></p>
-      </div>
-    </section>
-
     <section id="unete" class="section section-alt">
       <div class="container cta-grid">
         <div>
@@ -502,7 +483,7 @@
           <p>Con tu cuenta guardas el esquema de hierro de tu hijo y recibes los recordatorios. Esta es una demostración: los datos no se envían.</p>
         </div>
         <form class="card" id="formCuenta" novalidate>
-          <header class="card-head"><h3>Registro de cuenta</h3><span class="hu">HU-001</span></header>
+          <header class="card-head"><h3>Registro de cuenta</h3></header>
           <label for="cNombre">Nombre completo</label>
           <input type="text" id="cNombre" autocomplete="name">
           <label for="cCorreo">Correo electrónico</label>
