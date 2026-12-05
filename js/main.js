@@ -34,6 +34,11 @@
   }
   function showErr(id, msg) { var e = $(id); if (msg) e.textContent = msg; e.hidden = false; }
   function hideErr(id) { $(id).hidden = true; }
+  var RE_NOMBRE = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '\-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/;
+  function nombreOk(v) { return v.length >= 2 && v.length <= 40 && RE_NOMBRE.test(v); }
+  var RE_DOSIS = /^\d+(?:[.,]\d+)?\s*(?:ml|mL|mg|gotas?|sobres?|tabletas?|c[aá]psulas?|comprimidos?|cucharaditas?|cucharadas?)$/i;
+  var RE_FREC = /^(?:\d+|una|dos|tres)\s+(?:vez|veces)\s+(?:al|por|a la)\s+(?:d[ií]a|semana)|^cada\s+\d+\s+horas?$|^diaria$|^todos\s+los\s+d[ií]as$/i;
+  var RE_DUR = /^\d+\s*(?:d[ií]as?|semanas?|meses|mes)$/i;
 
     function newChild(name, months, peso, sample, seed) {
     var c = { name: name, months: months, peso: peso, hist: {}, moles: [] };
@@ -265,7 +270,7 @@
     e.preventDefault();
     var n = $('cNombreCuid'), name = n.value.trim();
     n.removeAttribute('aria-invalid');
-    if (!name) { n.setAttribute('aria-invalid', 'true'); showErr('errCuid'); n.focus(); return; }
+    if (!nombreOk(name)) { n.setAttribute('aria-invalid', 'true'); showErr('errCuid', name ? 'Escribe un nombre válido, solo con letras (2 a 40).' : 'Escribe tu nombre.'); n.focus(); return; }
     hideErr('errCuid');
     var tipo = this.querySelector('input[name="dosisTipo"]:checked').value;
     if (registerDose(name, { tipo: tipo, obs: $('cObs').value.trim() })) $('cObs').value = '';
@@ -354,7 +359,7 @@
     [n, f, p].forEach(function (x) { x.removeAttribute('aria-invalid'); });
     $('okNino').hidden = true;
     var name = n.value.trim();
-    if (name.length < 2) { msg = 'Escribe el nombre del niño.'; bad = n; }
+    if (!nombreOk(name)) { msg = name ? 'Escribe un nombre válido, solo con letras (2 a 40).' : 'Escribe el nombre del niño.'; bad = n; }
     else if (!f.value) { msg = 'Elige la fecha de nacimiento.'; bad = f; }
     else {
       var m = monthsBetween(f.value);
@@ -376,7 +381,12 @@
     e.preventDefault();
     var d = $('inDosis'), fr = $('inFrec'), u = $('inDur'), miss = null;
     [d, fr, u].forEach(function (x) { x.removeAttribute('aria-invalid'); if (!x.value.trim() && !miss) miss = x; });
-    if (miss) { miss.setAttribute('aria-invalid', 'true'); showErr('errIndic'); miss.focus(); return; }
+    if (miss) { miss.setAttribute('aria-invalid', 'true'); showErr('errIndic', 'Completa dosis, frecuencia y duración.'); miss.focus(); return; }
+    var bd = null, bm = '';
+    if (!RE_DOSIS.test(d.value.trim())) { bd = d; bm = 'Escribe la dosis con número y unidad. Ejemplo: 1 ml, 15 gotas o 1 sobre.'; }
+    else if (!RE_FREC.test(fr.value.trim())) { bd = fr; bm = 'Escribe la frecuencia. Ejemplo: 1 vez al día, cada 24 horas o 2 veces por semana.'; }
+    else if (!RE_DUR.test(u.value.trim())) { bd = u; bm = 'Escribe la duración con número y unidad. Ejemplo: 3 meses, 12 semanas o 90 días.'; }
+    if (bd) { bd.setAttribute('aria-invalid', 'true'); showErr('errIndic', bm); bd.focus(); return; }
     hideErr('errIndic');
     indic = { sup: $('inSup').value, dosis: d.value.trim(), frec: fr.value.trim(), dur: u.value.trim(), notas: $('inNotas').value.trim() || 'Sin instrucciones adicionales', act: 'Hoy ' + hhmm(new Date()) };
     this.reset();
